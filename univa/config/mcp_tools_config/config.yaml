@@ -1,0 +1,100 @@
+# =============================================================================
+# UniVA MCP Tools Configuration
+# =============================================================================
+# Relative paths in this file are resolved from the univa/ directory
+# (i.e., the CWD when MCP tool subprocesses are spawned).
+# Absolute paths are required for model checkpoints — see ../CONFIG.md.
+# =============================================================================
+
+image_gen:
+  # Image backend:
+  #   "doubao"  -> AutoDL relay, POST https://www.autodl.art/api/v1/images/generations
+  #   "minimax" -> official MiniMax image-01
+  # Overridden by IMAGE_PROVIDER in .env.
+  provider: "doubao"
+  text_to_image: "doubao-seedream-5-0-flash"
+  image_to_image: "doubao-seedream-5-0-flash"
+  # Prefix allow-list; a name outside it is rejected before any API call.
+  supported_models: ["doubao-seedream", "image-01"]
+  base_output_path: "../Results/image"
+  ark_api: ""
+  h3_api: ""
+  # Token for the AutoDL relay. Filled from AUTODL_API_KEY (or IMAGE_API_KEY)
+  # in .env by both config.py and mcp_tools/base.py.
+  image_api: ""
+
+video_editing:
+  # Path to Wan2.1-VACE-1.3B checkpoint (absolute path, set via .env VIDEO_EDIT_MODEL_PATH)
+  model_path: ""
+  # Path to VACE code repository (relative to univa/ — i.e., ../../model/VACE)
+  vace_home: "../../model/VACE"
+  # Temporary directory for preprocessing (relative to univa/)
+  temp_dir: "../Temp"
+  # Output directory for edited videos (relative to univa/)
+  results_dir: "../Results"
+  depth_modify: "vace"
+  style_transfer: "vace"
+  pose_reference: "vace"
+  repainting: "vace"
+  ark_api: ""
+  h3_api: ""
+
+video_gen:
+  text_to_video: "MiniMax-H3"
+  image_to_video: "MiniMax-H3"
+  frame_to_frame_video: "MiniMax-H3"
+  ark_api: ""
+  # Video token. The base URL is NOT here: it comes from VIDEO_BASE_URL in .env
+  #   official : https://api.minimaxi.com
+  #   AutoDL   : https://www.autodl.art/api/v1/minimax   (VIDEO_PROVIDER=autodl)
+  h3_api: ""
+  base_output_path: "../Results/video"
+  if_audio: True
+
+audio_gen:
+  ark_api: ""
+  h3_api: ""
+  audio_model: "MiniMax-H3"
+  # TTS is disabled for now (TTS_ENABLED=false in .env); the AutoDL relay does
+  # not forward MiniMax speech endpoints. H3 video keeps its built-in audio.
+  tts_model: "speech-2.8-hd"
+  tts_voice: "Chinese (Mandarin)_Lyrical_Voice"
+  default_voice: "Chinese (Mandarin)_Lyrical_Voice"
+  default_emotion: "neutral"
+  base_output_path: "../Results/audio"
+  duration: 5
+
+video_understanding:
+  # Qwen2.5-VL model path (absolute path, set via .env VIDEO_UNDERSTAND_MODEL_PATH)
+  model_path: ""
+  # BGE-VL-large retriever model path (absolute path, set via .env VIDEO_RETRIEVER_MODEL_PATH)
+  retriever_model_path: ""
+
+video_tracking:
+  # Sa2VA-4B model path (absolute path, set via .env VIDEO_TRACK_SA2VA_PATH)
+  sa2va_model_path: ""
+  # SAM 2.1 model path (absolute path, set via .env VIDEO_TRACK_SAM_PATH)
+  sam_model_path: ""
+
+# Text/multimodal LLM used by every internal call (prompt refinement,
+# storyboard generation, quality inspection, deviation detection, ...).
+# All values here are overridden by the matching keys in UniVA/.env.
+llm:
+  # "deepseek" (default) or "minimax"
+  provider: "deepseek"
+  model: "deepseek-flash"
+  deepseek_api_key: ""
+  deepseek_base_url: "https://api.deepseek.com"
+  # "disabled" turns off V4.1 Flash reasoning (faster/cheaper, best for the
+  # short JSON-extraction prompts); empty string leaves the server default.
+  thinking: "disabled"
+  # --- Legacy MiniMax provider (only used when provider is not "deepseek") ---
+  minimax_api_key: ""
+  minimax_model: "MiniMax-M3"
+
+save_service:
+  base_output_path: "../Results/video"
+  naming_pattern: "{timestamp}_{file_type}_{description}_{index:03d}"
+  cleanup_policy:
+    max_age_days: 30
+    max_size_gb: 100

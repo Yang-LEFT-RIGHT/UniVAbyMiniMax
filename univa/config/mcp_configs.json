@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "video_editing": {
+      "command": "python",
+      "args": ["-m", "mcp_tools.video_editing"],
+      "auto_confirm": []
+    },
+    "video_tracking": {
+      "command": "python",
+      "args": ["-m", "mcp_tools.video_tracking"],
+      "auto_confirm": []
+    },
+    "video_understanding": {
+      "command": "python",
+      "args": ["-m", "mcp_tools.video_understanding"],
+      "auto_confirm": []
+    },
+    "image_gen": {
+      "command": "python",
+      "args": ["-m", "mcp_tools.image_gen"],
+      "auto_confirm": []
+    },
+    "video_gen": {
+      "command": "python",
+      "args": ["-m", "mcp_tools.video_gen"],
+      "auto_confirm": []
+    },
+    "audio_gen": {
+      "command": "python",
+      "args": ["-m", "mcp_tools.audio_gen"],
+      "auto_confirm": []
+    }
+  }
+}
